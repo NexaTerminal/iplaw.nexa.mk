@@ -204,6 +204,7 @@ const ECOSYSTEM_LINKS: { href: string; key: string }[] = [
   { href: "https://macedoniancitizenship.mk", key: "footer.eco.citizenship" },
   { href: "https://company.nexa.mk", key: "footer.eco.company" },
   { href: "https://topics.nexa.mk", key: "footer.eco.topics" },
+  { href: "https://properties.nexa.mk", key: "footer.eco.properties" },
 ];
 
 export function Footer({ locale }: { locale: Locale }) {

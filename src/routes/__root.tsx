@@ -40,6 +40,7 @@ const ORGANIZATION_JSONLD = JSON.stringify({
     "https://company.nexa.mk",
     "https://iplaw.nexa.mk",
     "https://topics.nexa.mk",
+    "https://properties.nexa.mk",
   ],
 });
 
