@@ -143,6 +143,24 @@ export function PageRenderer({ locale, routeKey }: { locale: Locale; routeKey: R
           <RelatedTopics locale={locale} category={page.pillarFamily} />
         )}
 
+        {/* Per-article "not legal advice" note (content pages only) */}
+        {!isHome && !isContact && page.lastReviewed && !["about", "sources", "privacy", "terms", "disclaimer"].includes(routeKey as string) && (
+          <p className="mt-10 rounded-lg border border-[var(--color-ink-200)] bg-[var(--color-ink-50)] px-4 py-3 text-sm leading-relaxed text-[var(--color-ink-600)]">
+            {locale === "mk"
+              ? "Овој текст е општа информација, а не правен совет; за Вашата конкретна ситуација најдобро е да побарате правен совет од лиценциран адвокат од "
+              : "This page is general information, not legal advice; for your specific situation, it is best to seek advice from a licensed lawyer listed in the "}
+            <a
+              href="https://mba.org.mk/index.php/mk/imenik-advokati/imenik-aktivni-advokati"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--color-brand-700)] underline"
+            >
+              {locale === "mk" ? "Именикот на адвокати" : "Macedonian Bar Association's directory of lawyers (Именик на адвокати)"}
+            </a>
+            .
+          </p>
+        )}
+
         {/* Contact special */}
         {isContact && (
           <div className="mt-8 grid lg:grid-cols-[1fr_320px] gap-6">
